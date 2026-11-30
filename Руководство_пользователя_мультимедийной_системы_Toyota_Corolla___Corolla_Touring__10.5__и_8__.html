@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Руководство пользователя мультимедийной системы Toyota Corolla / Corolla Touring</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            toyota: {
+              red: '#EB0A1E',
+              darkred: '#C40818',
+              charcoal: '#1A1C1E',
+              slate: '#2E3238',
+              gray: '#F4F5F7',
+              border: '#E2E5E9'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Плавная прокрутка и кастомные скроллбары в стиле технической документации */
+    html {
+      scroll-behavior: smooth;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F5F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD2D9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9AA5B1;
+    }
+    .nav-item-active {
+      background-color: #FEF2F2;
+      color: #EB0A1E;
+      border-left: 3px solid #EB0A1E;
+      font-weight: 600;
+    }
+    .highlight-mark {
+      background-color: #FEF08A;
+      color: #1A1C1E;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+    /* Физическая кнопка экрана Toyota */
+    .hw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 8px;
+      background: #1A1C1E;
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 5px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+      letter-spacing: 0.02em;
+    }
+    .ui-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      background: #F1F5F9;
+      color: #0F172A;
+      border: 1px solid #CBD5E1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="bg-toyota-gray text-toyota-charcoal font-sans antialiased selection:bg-red-100 selection:text-toyota-red">
+
+  <!-- Верхняя панель навигации (Header) -->
+  <header class="sticky top-0 z-40 bg-white border-b border-toyota-border shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Логотип и бургер-меню -->
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть оглавление" class="lg:hidden p-2 rounded-lg text-toyota-slate hover:bg-gray-100 active:bg-gray-200 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group min-w-0">
+          <!-- Фирменная эмблема стилизованная -->
+          <div class="w-10 h-10 rounded-xl bg-toyota-red flex items-center justify-center shrink-0 shadow-sm group-hover:bg-toyota-darkred transition">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="2.5">
+              <ellipse cx="24" cy="16" rx="21" ry="13"/>
+              <ellipse cx="24" cy="16" rx="6.5" ry="13"/>
+              <ellipse cx="24" cy="9.5" rx="14.5" ry="5.5"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold tracking-tight text-base sm:text-lg text-toyota-charcoal">TOYOTA</span>
+              <span class="hidden sm:inline-block text-xs font-semibold px-2 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-200">M12Q52 (JP)</span>
+            </div>
+            <p class="text-xs text-gray-500 truncate">Corolla / Corolla Touring — Мультимедийная система</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Строка живого поиска -->
+      <div class="flex-1 max-w-md mx-2">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Поиск: ETC, CarPlay, Hey Toyota, USB, 10.5..."
+            class="w-full pl-9 pr-8 py-2 text-sm bg-gray-100 border border-transparent focus:bg-white focus:border-toyota-red focus:ring-2 focus:ring-red-100 rounded-xl outline-none transition"
+          >
+          <button id="search-clear" type="button" class="hidden absolute inset-y-0 right-0 pr-2.5 flex items-center text-gray-400 hover:text-gray-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Переключатель дисплеев 10.5" / 8" -->
+      <div class="flex items-center gap-1.5 bg-gray-100 p-1 rounded-xl border border-gray-200 shrink-0" title="Переключить особенности для диагонали экрана">
+        <span class="hidden xl:inline text-xs font-medium text-gray-500 pl-2 pr-1">Экран:</span>
+        <button id="screen-btn-all" onclick="setScreenMode('all')" class="screen-toggle px-2.5 py-1.5 text-xs font-semibold rounded-lg transition bg-white text-toyota-charcoal shadow-sm">
+          Оба
+        </button>
+        <button id="screen-btn-105" onclick="setScreenMode('10.5')" class="screen-toggle px-2.5 py-1.5 text-xs font-semibold rounded-lg transition text-gray-600 hover:text-toyota-charcoal">
+          10.5"
+        </button>
+        <button id="screen-btn-8" onclick="setScreenMode('8')" class="screen-toggle px-2.5 py-1.5 text-xs font-semibold rounded-lg transition text-gray-600 hover:text-toyota-charcoal">
+          8"
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильный оверлей бокового меню -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <!-- Основной контейнер -->
+  <div class="max-w-[1600px] mx-auto flex min-h-[calc(100vh-4rem)]">
+
+    <!-- Левая боковая панель оглавления (Sidebar) -->
+    <aside id="sidebar" class="fixed lg:sticky top-16 left-0 z-50 lg:z-30 w-80 max-w-[85vw] h-[calc(100vh-4rem)] bg-white border-r border-toyota-border flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-4 border-b border-gray-100 flex items-center justify-between">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-400">Оглавление руководства</span>
+        <button onclick="collapseAllChapters()" class="text-xs text-gray-500 hover:text-toyota-red font-medium">Свернуть все</button>
+      </div>
+      <nav id="toc-container" class="flex-1 overflow-y-auto p-3 space-y-1 text-sm">
+        <!-- Заполняется динамически из JS -->
+      </nav>
+      <div class="p-3 bg-gray-50 border-t border-gray-200 text-xs text-gray-500 flex items-center justify-between">
+        <span>Редакция: 2401 (Япония)</span>
+        <span class="font-semibold text-toyota-slate">Display Audio</span>
+      </div>
+    </aside>
+
+    <!-- Правая область контента -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-10">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- Баннер активного фильтра экрана -->
+        <div id="screen-filter-banner" class="hidden mb-6 bg-slate-800 text-white px-4 py-3 rounded-xl flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-2.5 text-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-toyota-red animate-pulse"></span>
+            <span id="screen-filter-text">Режим отображения: <strong>Дисплей 10.5 дюймов (HD)</strong></span>
+          </div>
+          <button onclick="setScreenMode('all')" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg font-medium transition">
+            Показать оба экрана
+          </button>
+        </div>
+
+        <!-- Контейнер результатов поиска (показывается при вводе запроса) -->
+        <div id="search-results-view" class="hidden space-y-4">
+          <div class="bg-white p-6 rounded-2xl border border-toyota-border shadow-xs">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-bold text-toyota-charcoal">Результаты поиска: <span id="search-query-label" class="text-toyota-red"></span></h2>
+              <button onclick="clearSearch()" class="text-sm text-gray-500 hover:text-toyota-red font-medium">Закрыть поиск</button>
+            </div>
+            <p id="search-count" class="text-sm text-gray-500 mb-6"></p>
+            <div id="search-results-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Основной контент главы или главной страницы -->
+        <article id="content-area" class="space-y-6">
+          <!-- Заполняется динамически -->
+        </article>
+
+        <!-- Нижняя навигация: Предыдущая / Следующая глава -->
+        <div id="chapter-pagination" class="mt-10 pt-6 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Заполняется динамически -->
+        </div>
+
+        <!-- Подвал документации -->
+        <footer class="mt-12 pt-6 border-t border-gray-200 text-xs text-gray-400 flex flex-col sm:flex-row items-center justify-between gap-2 pb-8">
+          <p>Руководство пользователя мультимедийной системы Toyota Corolla / Corolla Touring (COROLLA-COROLLA-TOURING_MM_JP_M12Q52_4_2401).</p>
+          <p>Перевод и адаптация интерактивного справочника для владельцев.</p>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Скрипт с полной базой знаний руководства и интерактивной логикой -->
+  <script>
+    // Текущий режим фильтрации по размеру экрана: 'all', '10.5', '8'
+    let currentScreenMode = 'all';
+    let currentSectionId = 'home';
+
+    // Вспомогательные функции для создания плашек предупреждений
+    const alertBox = {
+      warning: (title, text) => `
+        <div class="my-4 p-4 rounded-xl bg-red-50 border-l-4 border-toyota-red text-red-950 shadow-2xs">
+          <div class="flex items-center gap-2 font-bold text-toyota-red mb-1">
+            <span class="text-lg">⚠️</span>
+            <span>ПРЕДУПРЕЖДЕНИЕ: ${title}</span>
+          </div>
+          <div class="text-sm leading-relaxed text-gray-800">${text}</div>
+        </div>`,
+      caution: (title, text) => `
+        <div class="my-4 p-4 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-amber-950 shadow-2xs">
+          <div class="flex items-center gap-2 font-bold text-amber-700 mb-1">
+            <span class="text-lg">❗</span>
+            <span>ВНИМАНИЕ: ${title}</span>
+          </div>
+          <div class="text-sm leading-relaxed text-gray-800">${text}</div>
+        </div>`,
+      tip: (title, text) => `
+        <div class="my-4 p-4 rounded-xl bg-sky-50 border-l-4 border-sky-500 text-sky-950 shadow-2xs">
+          <div class="flex items-center gap-2 font-bold text-sky-800 mb-1">
+            <span class="text-lg">💡</span>
+            <span>СПРАВКА / ПОЛЕЗНО ЗНАТЬ: ${title}</span>
+          </div>
+          <div class="text-sm leading-relaxed text-gray-800">${text}</div>
+        </div>`
+    };
+
+    // Структура всех 11 глав + Введение с подробным содержимым
+    const manualChapters = [
+      {
+        id: 'intro',
+        number: '0',
+        shortTitle: 'Введение и обозначения',
+        title: 'Введение, правила безопасности и условные обозначения',
+        icon: '🛡️',
+        description: 'Общие сведения о системе Display Audio (10.5" и 8"), правила безопасной эксплуатации во время движения, расшифровка символов и принудительная перезагрузка.',
+        sections: [
+          {
+            id: 'intro-1',
+            title: '0-1. Важная информация и правила безопасности',
+            keywords: 'безопасность, правила, вождение, экран, аккумулятор, перезагрузка, кнопка питания, 3 секунды',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Благодарим за выбор автомобиля <strong>Toyota Corolla / Corolla Touring</strong>. Настоящее руководство описывает порядок эксплуатации мультимедийной системы <strong>Display Audio (Plus)</strong> с дисплеями диагональю <strong>10.5 дюймов</strong> и <strong>8 дюймов</strong> (индекс модели M12Q52, спецификация для внутреннего рынка Японии).
+              </p>
+
+              ${alertBox.warning('Безопасность прежде всего', `
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li>Водитель не должен смотреть на экран и выполнять сложные настройки во время движения автомобиля. Это отвлекает от дорожной обстановки и может привести к ДТП.</li>
+                  <li>При движении автомобиля часть функций (ввод текста с экранной клавиатуры, воспроизведение видео с USB/HDMI/ТВ, просмотр веб-страниц и некоторые пункты меню настроек) автоматически блокируется.</li>
+                  <li>Остановите автомобиль в безопасном месте и включите стояночный тормоз (режим <strong>P</strong>), прежде чем выполнять настройку системы.</li>
+                </ul>
+              `)}
+
+              ${alertBox.caution('Защита экрана и электрооборудования', `
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li>Не нажимайте на сенсорный дисплей с усилием и не используйте острые предметы (ручки, стилусы, ключи) — это повредит матрицу и сенсорный слой.</li>
+                  <li>Не протирайте экран спиртом, бензином или растворителями. Используйте только сухую мягкую ткань из микрофибры.</li>
+                  <li>Длительное использование мультимедийной системы при заглушенном двигателе (в режиме ACC или ON) может привести к разряду 12-вольтовой аккумуляторной батареи.</li>
+                </ul>
+              `)}
+
+              <h3 class="text-lg font-bold text-toyota-charcoal mt-6 mb-3">Расшифровка условных обозначений в инструкции</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div class="p-4 rounded-xl border border-red-200 bg-red-50/50">
+                  <div class="font-bold text-toyota-red mb-1">⚠️ Предупреждение</div>
+                  <p class="text-xs text-gray-700">Указывает на опасные ситуации, несоблюдение которых может привести к гибели или серьезным травмам водителя и пассажиров.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-amber-200 bg-amber-50/50">
+                  <div class="font-bold text-amber-700 mb-1">❗ Внимание</div>
+                  <p class="text-xs text-gray-700">Указывает на действия, которые могут вызвать повреждение мультимедийной системы, оборудования автомобиля или потерю данных.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/50">
+                  <div class="font-bold text-sky-800 mb-1">💡 Справка</div>
+                  <p class="text-xs text-gray-700">Полезные советы, пояснения по логике работы функций, ограничениям и особенностям комплектаций.</p>
+                </div>
+              </div>
+
+              <div class="bg-gray-900 text-white p-5 rounded-2xl shadow-sm mt-6">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="px-2.5 py-1 rounded bg-toyota-red text-xs font-bold uppercase">Экстренная процедура</span>
+                  <h4 class="font-bold text-base">Перезагрузка мультимедийной системы</h4>
+                </div>
+                <p class="text-sm text-gray-300 mb-3">
+                  Если экран завис, не реагирует на касания или пропал звук, выполните принудительную перезагрузку головного устройства:
+                </p>
+                <ol class="list-decimal pl-5 text-sm text-gray-200 space-y-1.5">
+                  <li>Найдите кнопку питания / громкости (<span class="px-1.5 py-0.5 bg-gray-700 rounded text-xs font-mono">PWR / VOL</span>) на рамке дисплея.</li>
+                  <li>Нажмите и <strong>удерживайте кнопку питания более 3 секунд</strong>.</li>
+                  <li>Экран погаснет, после чего появится логотип <strong>TOYOTA</strong>, и система перезагрузится без потери ваших настроек и сохраненных профилей.</li>
+                </ol>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch1',
+        number: '1',
+        shortTitle: 'Основные операции',
+        title: 'Глава 1. Основные операции и управление',
+        icon: '🎛️',
+        description: 'Сравнение элементов управления дисплеев 10.5" и 8", главное меню, жесты мультитач, базовое управление картой, аудио и голосовым помощником «Hey Toyota».',
+        sections: [
+          {
+            id: 'ch1-1',
+            title: '1-1. Основные операции, элементы управления и жесты',
+            keywords: '10.5 дюймов, 8 дюймов, кнопки, экран, меню, иконки статуса, жесты, свайп, щипок, клавиатура',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                В зависимости от комплектации на Toyota Corolla / Corolla Touring устанавливается один из двух типов широкоформатных сенсорных дисплеев высокого разрешения.
+              </p>
+
+              <!-- Сравнительный блок 10.5" и 8" -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-5">
+                <div class="screen-block-105 p-5 rounded-2xl border-2 border-toyota-red/30 bg-white shadow-2xs">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-toyota-red text-white text-xs font-bold">Дисплей 10.5" HD</span>
+                    <span class="text-xs text-gray-400 font-medium">Display Audio Plus</span>
+                  </div>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li><strong>Физические кнопки:</strong> Кнопка питания/громкости расположена в нижней левой части рамки (поворотный регулятор или сенсорно-механический блок в зависимости от ревизии).</li>
+                    <li><strong>Панель быстрого доступа:</strong> Постоянная вертикальная панель иконок вдоль левого края экрана (Карта, Аудио, Телефон, Автомобиль, Настройки).</li>
+                    <li><strong>Многозадачность:</strong> Поддержка разделения экрана (Split Screen) — одновременное отображение карты навигации и виджета аудио/погоды.</li>
+                    <li><strong>Поддержка HDMI и ТВ:</strong> Полная поддержка цифрового ТВ (Full-Seg / One-Seg) и входа HDMI.</li>
+                  </ul>
+                </div>
+
+                <div class="screen-block-8 p-5 rounded-2xl border-2 border-slate-300 bg-white shadow-2xs">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-3 py-1 rounded-full bg-toyota-slate text-white text-xs font-bold">Дисплей 8"</span>
+                    <span class="text-xs text-gray-400 font-medium">Базовый Display Audio</span>
+                  </div>
+                  <ul class="text-sm text-gray-700 space-y-2">
+                    <li><strong>Физические кнопки:</strong> Механическая ручка громкости/питания <span class="hw-btn">PWR / VOL</span> слева сверху и физические кнопки быстрого вызова <span class="hw-btn">HOME</span> / <span class="hw-btn">AUDIO</span> / <span class="hw-btn">SEEK</span> на боковой панели.</li>
+                    <li><strong>Интерфейс:</strong> Однооконный полноэкранный режим с всплывающим боковым док-меню.</li>
+                    <li><strong>Навигация:</strong> Работает преимущественно через облачный сервис Connected Navi или смартфон (Apple CarPlay / Android Auto).</li>
+                  </ul>
+                </div>
+              </div>
+
+              <h3 class="text-lg font-bold text-toyota-charcoal mt-6 mb-3">Иконки строки состояния (верхняя панель)</h3>
+              <div class="overflow-x-auto rounded-xl border border-gray-200 mb-6">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-700 font-semibold border-b border-gray-200">
+                    <tr>
+                      <th class="p-3">Значок</th>
+                      <th class="p-3">Значение и статус</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-semibold">📶 DCM / 4G</td><td class="p-3">Уровень сигнала встроенного модуля передачи данных DCM (Data Communication Module).</td></tr>
+                    <tr><td class="p-3 font-semibold">🔵 Bluetooth</td><td class="p-3">Активное подключение смартфона по Bluetooth (отображается заряд батареи и уровень сети телефона).</td></tr>
+                    <tr><td class="p-3 font-semibold">📡 Wi-Fi</td><td class="p-3">Статус точки доступа Wi-Fi Hotspot в салоне или подключения к внешней сети Wi-Fi.</td></tr>
+                    <tr><td class="p-3 font-semibold">💳 ETC / ETC2.0</td><td class="p-3">Состояние бортового терминала платных дорог (зеленый — карта вставлена и готова, серый/красный — ошибка или карта отсутствует).</td></tr>
+                    <tr><td class="p-3 font-semibold">👤 Профиль</td><td class="p-3">Имя активного водителя или гостевой режим («Guest»).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h3 class="text-lg font-bold text-toyota-charcoal mt-6 mb-3">Поддерживаемые жесты сенсорного экрана</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">👆 Касание (Tap)</div>
+                  <p class="text-xs text-gray-600">Выбор пункта меню, нажатие кнопки или установка точки на карте.</p>
+                </div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">👇 Удержание (Touch & Hold)</div>
+                  <p class="text-xs text-gray-600">Долгое нажатие для перемещения иконок, сохранения радиостанции или непрерывной прокрутки карты.</p>
+                </div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">↔️ Перетаскивание (Drag)</div>
+                  <p class="text-xs text-gray-600">Плавное смещение карты навигации или регулировка ползунков громкости/эквалайзера.</p>
+                </div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">💨 Смахивание (Flick / Swipe)</div>
+                  <p class="text-xs text-gray-600">Быстрая прокрутка длинных списков треков, контактов или перелистывание страниц меню.</p>
+                </div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">🤏 Щипок (Pinch In / Out)</div>
+                  <p class="text-xs text-gray-600">Сведение или разведение двух пальцев для плавного изменения масштаба карты.</p>
+                </div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">⌨️ Экранная клавиатура</div>
+                  <p class="text-xs text-gray-600">Поддержка ввода на японском (хирагана/катакана/кандзи), латинице (QWERTY) и цифр. Переключение языка кнопкой глобуса 🌐.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'ch1-2',
+            title: '1-2. Базовые операции с навигационной картой',
+            keywords: 'карта, масштаб, 2D, 3D, север сверху, по ходу движения, текущее положение',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Чтобы открыть экран карты, нажмите иконку навигации (компас/карта) на левой панели быстрого доступа (10.5") или в главном меню (8").
+              </p>
+              <ul class="space-y-3 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>Центрирование по автомобилю:</strong> Если вы сдвинули карту пальцем в сторону, нажмите кнопку <span class="ui-btn">Текущее положение (現在地)</span> в углу экрана, чтобы мгновенно вернуть курсор автомобиля в центр.</li>
+                <li><strong>Изменение масштаба:</strong> Используйте кнопки <span class="ui-btn">+</span> и <span class="ui-btn">−</span> на экране или жест сведения/разведения двумя пальцами (Pinch). Доступны масштабы от 10 м до 200 км.</li>
+                <li><strong>Ориентация карты (нажмите на иконку компаса):</strong>
+                  <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200"><strong>2D Север сверху:</strong> Север всегда вверху экрана.</div>
+                    <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200"><strong>2D По ходу движения:</strong> Карта вращается так, чтобы направление движения автомобиля всегда было направлено вверх.</div>
+                    <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200"><strong>3D Перспектива:</strong> Объемное отображение дорог, развязок и трехмерных контуров зданий.</div>
+                  </div>
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch1-3',
+            title: '1-3. Базовые операции с аудиосистемой',
+            keywords: 'громкость, mute, выключить звук, источник, аудио, радио, usb, hdmi',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Управление звуком доступно как с дисплея, так и с помощью кнопок на левой спице рулевого колеса.
+              </p>
+              <div class="bg-white p-5 rounded-2xl border border-gray-200 space-y-3 text-sm text-gray-700">
+                <p><strong>1. Включение/выключение звука (Mute):</strong> Коротко нажмите кнопку питания/громкости на дисплее или удерживайте кнопку <span class="hw-btn">MODE</span> на руле, чтобы поставить воспроизведение на паузу / отключить звук.</p>
+                <p><strong>2. Регулировка громкости:</strong> Поворачивайте регулятор громкости, используйте кнопки <span class="hw-btn">+</span> / <span class="hw-btn">−</span> на руле или проведите по шкале громкости на экране. Громкость навигационных подсказок и звонков регулируется отдельно в момент их звучания.</p>
+                <p><strong>3. Выбор источника (Source):</strong> Нажмите иконку ноты 🎵 на боковой панели, затем выберите <span class="ui-btn">Источники</span>. Доступны: FM, AM, TV (цифровое ТВ), USB, iPod, Bluetooth Audio, HDMI, Miracast, Apple CarPlay, Android Auto.</p>
+                <p><strong>4. Сортировка и поиск по спискам:</strong> При просмотре папок USB или станций используйте кнопки алфавитного перехода или свайп по полосе прокрутки справа.</p>
+              </div>
+            `
+          },
+          {
+            id: 'ch1-4',
+            title: '1-4. Голосовой помощник «Агент» (Hey Toyota)',
+            keywords: 'голосовой помощник, hey toyota, агент, команды, руль, микрофон',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Интеллектуальный голосовой ассистент Toyota позволяет управлять навигацией, климат-контролем, аудиосистемой и телефоном, не отрывая рук от руля.
+              </p>
+              <h4 class="font-bold text-toyota-charcoal mb-2">Способы активации голосового управления:</h4>
+              <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-1.5 mb-5">
+                <li>Произнесите фразу пробуждения: <strong>«Hey, Toyota»</strong> (или японское «ヘイ、トヨタ»).</li>
+                <li>Коротко нажмите кнопку голосового управления (иконка говорящего профиля) на левой спице рулевого колеса.</li>
+                <li>Нажмите иконку микрофона на экране мультимедийной системы.</li>
+              </ol>
+
+              ${alertBox.tip('Язык голосовых команд', 'В японской спецификации (M12Q52) голосовой агент настроен преимущественно на японский и английский языки в зависимости от выбранного языка интерфейса. При подключении Apple CarPlay или Android Auto длительное нажатие кнопки на руле вызывает Siri или Google Ассистент на русском языке!')}
+
+              <h4 class="font-bold text-toyota-charcoal mb-2">Примеры поддерживаемых голосовых команд:</h4>
+              <div class="overflow-x-auto rounded-xl border border-gray-200">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-700 font-semibold border-b border-gray-200">
+                    <tr>
+                      <th class="p-3">Категория</th>
+                      <th class="p-3">Пример команды (EN / JP)</th>
+                      <th class="p-3">Действие системы</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-semibold">Навигация</td><td class="p-3">«Find nearby gas stations» / «近くのガソリンスタンド»</td><td class="p-3">Поиск ближайших АЗС по маршруту</td></tr>
+                    <tr><td class="p-3 font-semibold">Маршрут</td><td class="p-3">«Cancel route» / «ルート案内を中止»</td><td class="p-3">Отмена текущего ведения по маршруту</td></tr>
+                    <tr><td class="p-3 font-semibold">Климат</td><td class="p-3">«Set temperature to 22 degrees» / «温度を22度にして»</td><td class="p-3">Установка температуры климат-контроля</td></tr>
+                    <tr><td class="p-3 font-semibold">Аудио</td><td class="p-3">«Play Bluetooth audio» / «FMラジオをかけて»</td><td class="p-3">Переключение источника воспроизведения</td></tr>
+                    <tr><td class="p-3 font-semibold">Окна</td><td class="p-3">«Open driver window» / «運転席の窓を開けて»</td><td class="p-3">Открытие стеклоподъемника (зависит от комплектации)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch2',
+        number: '2',
+        shortTitle: 'Настройки и регистрация',
+        title: 'Глава 2. Настройки системы и профили водителей',
+        icon: '⚙️',
+        description: 'Первичная настройка, регистрация водителя через My TOYOTA+, привязка смарт-ключа, параметры экрана, звука, безопасности, навигации и обновлений ПО.',
+        sections: [
+          {
+            id: 'ch2-1',
+            title: '2-1. Начальная настройка и My TOYOTA+',
+            keywords: 'начальная настройка, my toyota, qr код, аккаунт, регистрация водителя',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                При первом включении системы запускается мастер начальной настройки. Вы можете привязать автомобиль к приложению <strong>My TOYOTA+</strong> на смартфоне.
+              </p>
+              <ol class="list-decimal pl-5 space-y-2 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li>Выберите язык интерфейса (Японский / Английский) и примите условия использования сервисов.</li>
+                <li>Откройте меню <span class="ui-btn">Настройки (⚙️)</span> → <span class="ui-btn">Профиль водителя</span>.</li>
+                <li>Отсканируйте отображенный на экране QR-код камерой смартфона в приложении My TOYOTA+ или введите код авторизации.</li>
+                <li>После привязки ваши настройки экрана, радиостанций, положения сиденья/зеркал (если оснащено памятью) и истории маршрутов будут сохраняться в облаке.</li>
+              </ol>
+            `
+          },
+          {
+            id: 'ch2-2',
+            title: '2-2 – 2-6. Общие, системные, экранные и голосовые настройки',
+            keywords: 'яркость, контраст, день ночь, дата, время, gps, язык, чувствительность, профиль, ключ',
+            content: `
+              <div class="space-y-4">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">2-2 & 2-3. Общие настройки и привязка ключей к профилю</h4>
+                  <p class="text-sm text-gray-700 mb-2">
+                    Система поддерживает до <strong>3 индивидуальных профилей водителей</strong> и 1 гостевой профиль.
+                  </p>
+                  <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+                    <li><strong>Привязка смарт-ключа:</strong> В настройках профиля включите опцию «Привязать ключ». Когда вы откроете дверь своим ключом, система автоматически загрузит ваш профиль.</li>
+                    <li><strong>Привязка по Bluetooth:</strong> Если ключ не привязан, система определит водителя по подключенному смартфону.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">2-4. Системные настройки (Дата, время, язык, сброс)</h4>
+                  <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+                    <li><strong>Часы и часовой пояс:</strong> По умолчанию синхронизируются по спутникам GPS. При эксплуатации за пределами Японии отключите «Автоматический часовой пояс» и задайте смещение вручную (например, UTC+3 для Москвы или UTC+4 для Тбилиси).</li>
+                    <li><strong>Единицы измерения:</strong> Выбор отображения расхода топлива (км/л или л/100 км) и расстояния.</li>
+                    <li><strong>Сброс до заводских настроек:</strong> Раздел «Система» → «Удалить личные данные / Сброс». Полностью очищает привязанные телефоны, историю навигации и профили.</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">2-5 & 2-6. Настройки экрана и голосового управления</h4>
+                  <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1">
+                    <li><strong>Режим День / Ночь:</strong> Автоматическое переключение темы по датчику освещенности фар или принудительный выбор светлой/темной темы.</li>
+                    <li><strong>Яркость и контраст:</strong> Отдельная регулировка подсветки для дневного и ночного режимов, а также для камеры заднего вида.</li>
+                    <li><strong>Голосовое управление:</strong> Включение/отключение активации по фразе «Hey Toyota», выбор голоса ассистента и громкости подсказок.</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'ch2-7',
+            title: '2-7. Настройки автомобиля, блокировка безопасности и обновление ПО',
+            keywords: 'настройки автомобиля, свет, двери, климат, обновление по, dcm, пин код, блокировка',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Через меню <span class="ui-btn">Настройки</span> → <span class="ui-btn">Автомобиль</span> настраиваются штатные функции кузовной электроники Corolla:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200 mb-4">
+                <li><strong>Освещение:</strong> Чувствительность датчика автосвета, задержка выключения фар «Проводи меня домой» (30/60/90 сек), яркость контурной подсветки салона.</li>
+                <li><strong>Двери и замки:</strong> Автоматическая блокировка дверей при переводе селектора из P или наборе скорости 20 км/ч, разблокировка при переключении в P, режим открытия только водительской двери с брелока.</li>
+                <li><strong>Климат-контроль:</strong> Автоматическое включение кондиционера при нажатии кнопки AUTO, рециркуляция воздуха.</li>
+                <li><strong>Обновление ПО (Software Update):</strong> Загрузка обновлений прошивки «по воздуху» (OTA) через встроенный модуль DCM или через Wi-Fi точку доступа.</li>
+              </ul>
+              ${alertBox.caution('Блокировка безопасности (Security Lock)', 'Если включена функция защиты PIN-кодом при отключении клеммы аккумулятора, система запросит 4-значный пароль при следующем запуске. Не забывайте установленный код!')}
+            `
+          },
+          {
+            id: 'ch2-8',
+            title: '2-8. Настройки навигации и функции помощи водителю',
+            keywords: 'настройки навигации, объезд, платные дороги, стоп-линия, встречное движение, переезд, помощь водителю',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                В разделе настроек навигации задаются критерии построения маршрутов и предупреждения о дорожной обстановке:
+              </p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="p-4 bg-white rounded-xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">Параметры маршрута</h4>
+                  <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                    <li>Приоритет: Рекомендуемый, Платные шоссе, Обычные дороги, Экономичный.</li>
+                    <li>Учет паромных переправ и сезонно закрытых дорог.</li>
+                    <li>Автоматический пересчет маршрута с учетом пробок VICS.</li>
+                  </ul>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">Голосовые предупреждения водителю</h4>
+                  <ul class="text-sm text-gray-700 space-y-1.5 list-disc pl-4">
+                    <li><strong>Стоп-линия:</strong> Напоминание о знаке «Движение без остановки запрещено».</li>
+                    <li><strong>Встречное движение:</strong> Тревожный сигнал при попытке выезда на полосу встречного движения на развязках шоссе.</li>
+                    <li><strong>Железнодорожные переезды:</strong> Заблаговременное предупреждение о приближении к переезду.</li>
+                  </ul>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'ch2-9',
+            title: '2-9 – 2-11. Звук и медиа, Wi-Fi Hotspot и Bluetooth',
+            keywords: 'эквалайзер, asl, бас, treble, mid, bass, фейдер, баланс, wi-fi, bluetooth',
+            content: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-base text-toyota-charcoal mb-2">2-9. Настройки звука и ТВ</h4>
+                  <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>ASL (Automatic Sound Levelizer):</strong> Автоматическая компенсация громкости и тембра в зависимости от скорости автомобиля и уровня шума в салоне (Выкл / Низкий / Средний / Высокий).</li>
+                    <li><strong>Эквалайзер:</strong> Трехполосная регулировка высоких (Treble), средних (Mid) и низких (Bass) частот отдельно для каждого источника звука.</li>
+                    <li><strong>Баланс и фейдер:</strong> Смещение звуковой сцены между левыми/правыми и передними/задними динамиками на визуальной схеме салона.</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-base text-toyota-charcoal mb-2">2-10 & 2-11. Wi-Fi Hotspot и настройки Bluetooth</h4>
+                  <p class="mb-2">В разделе Wi-Fi можно включить раздачу интернета в салоне (при активной опции DCM Wi-Fi) или подключить мультимедиа к точке доступа вашего смартфона для загрузки обновлений.</p>
+                  <p>В меню Bluetooth отображается список сопряженных устройств, MAC-адрес головного устройства и настройки автоматического переподключения.</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch3',
+        number: '3',
+        shortTitle: 'Смартфоны и устройства',
+        title: 'Глава 3. Подключение смартфонов и внешних устройств',
+        icon: '📱',
+        description: 'Спецификации Bluetooth 5.0, регистрация до 5 устройств, настройка Wi-Fi и WPS, проводное и беспроводное подключение Apple CarPlay и Android Auto.',
+        sections: [
+          {
+            id: 'ch3-1',
+            title: '3-1. Подключение по Bluetooth (до 5 устройств)',
+            keywords: 'bluetooth 5.0, hfp, pbap, a2dp, avrcp, регистрация телефона, основной телефон',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Мультимедийная система оснащена модулем <strong>Bluetooth Ver. 5.0</strong> и позволяет сохранить в памяти до <strong>5 различных устройств</strong>. Одновременно могут быть активны два телефона в режиме громкой связи (Основной и Дополнительный) плюс источник аудио.
+              </p>
+              <div class="overflow-x-auto rounded-xl border border-gray-200 mb-5">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-700 font-semibold border-b border-gray-200">
+                    <tr>
+                      <th class="p-3">Профиль Bluetooth</th>
+                      <th class="p-3">Расшифровка и назначение</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-bold">HFP (Ver. 1.7)</td><td class="p-3">Hands-Free Profile — совершение и прием звонков по громкой связи, отображение уровня сигнала и заряда.</td></tr>
+                    <tr><td class="p-3 font-bold">PBAP (Ver. 1.2)</td><td class="p-3">Phone Book Access Profile — автоматическая синхронизация телефонной книги и истории вызовов.</td></tr>
+                    <tr><td class="p-3 font-bold">A2DP (Ver. 1.3)</td><td class="p-3">Advanced Audio Distribution Profile — потоковая передача стереозвука высокого качества.</td></tr>
+                    <tr><td class="p-3 font-bold">AVRCP (Ver. 1.6)</td><td class="p-3">Audio/Video Remote Control Profile — управление переключением треков и отображение обложек альбомов.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h4 class="font-bold text-toyota-charcoal mb-2">Пошаговая регистрация нового смартфона:</h4>
+              <ol class="list-decimal pl-5 text-sm text-gray-700 space-y-1.5 bg-white p-5 rounded-2xl border border-gray-200">
+                <li>Откройте <span class="ui-btn">Настройки (⚙️)</span> → <span class="ui-btn">Bluetooth и устройства</span> → <span class="ui-btn">Добавить новое устройство</span>.</li>
+                <li>Включите Bluetooth на смартфоне и выберите в списке найденных устройств имя <strong>«TOYOTA Multimedia»</strong> (или «CAR MULTIMEDIA»).</li>
+                <li>Сверьте 6-значный PIN-код на экране автомобиля и смартфоне, затем нажмите «Создать пару» (Pair) на обоих устройствах.</li>
+                <li>Разрешите доступ к контактам и истории звонков при появлении запроса на смартфоне.</li>
+              </ol>
+            `
+          },
+          {
+            id: 'ch3-2',
+            title: '3-2. Wi-Fi Hotspot и подключение по WPS',
+            keywords: 'wi-fi, hotspot, wps, точка доступа, пароль',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Система может работать как клиент Wi-Fi (получать интернет от смартфона) или как автомобильная точка доступа Wi-Fi Hotspot (до 5–7 подключенных гаджетов пассажиров при наличии подписки T-Connect Wi-Fi).
+              </p>
+              <ul class="list-disc pl-5 text-sm text-gray-700 space-y-2 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>Подключение по паролю:</strong> Выберите <span class="ui-btn">Настройки</span> → <span class="ui-btn">Wi-Fi</span>, выберите нужную сеть и введите пароль.</li>
+                <li><strong>Быстрое подключение WPS:</strong> Если ваш мобильный роутер поддерживает WPS, нажмите кнопку <span class="ui-btn">Подключение WPS</span> в меню Wi-Fi, а затем кнопку WPS на роутере в течение 2 минут.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch3-3',
+            title: '3-3. Apple CarPlay и Android Auto (проводное и беспроводное)',
+            keywords: 'apple carplay, android auto, беспроводной carplay, usb кабель, яндекс навигатор, устранение неполадок',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Вы можете выводить привычные приложения со смартфона (Яндекс.Навигатор, 2ГИС, Google Карты, Apple Maps, Telegram, WhatsApp, Яндекс.Музыка, Spotify) прямо на большой экран Toyota.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="p-5 bg-white rounded-2xl border border-gray-200">
+                  <div class="font-bold text-base text-toyota-charcoal mb-2">🍏 Apple CarPlay</div>
+                  <p class="text-xs text-gray-500 mb-2">Поддерживает как проводное (USB), так и <strong>беспроводное</strong> подключение.</p>
+                  <ol class="list-decimal pl-4 text-sm text-gray-700 space-y-1">
+                    <li>При подключении iPhone по Bluetooth система сама предложит: <em>«Использовать Apple CarPlay?»</em>. Нажмите <strong>Да</strong>.</li>
+                    <li>Для проводного подключения используйте сертифицированный кабель Apple и порт <strong>USB-C передачи данных</strong> на центральной консоли.</li>
+                  </ol>
+                </div>
+
+                <div class="p-5 bg-white rounded-2xl border border-gray-200">
+                  <div class="font-bold text-base text-toyota-charcoal mb-2">🤖 Android Auto</div>
+                  <p class="text-xs text-gray-500 mb-2">Поддерживает проводное подключение (и беспроводное для совместимых смартфонов Android 11+).</p>
+                  <ol class="list-decimal pl-4 text-sm text-gray-700 space-y-1">
+                    <li>Подключите смартфон качественным кабелем USB-C к коммуникационному разъему USB автомобиля.</li>
+                    <li>Подтвердите все разрешения на экране телефона (автомобиль должен быть припаркован).</li>
+                  </ol>
+                </div>
+              </div>
+
+              <h4 class="font-bold text-toyota-charcoal mb-2">Таблица устранения неполадок CarPlay / Android Auto</h4>
+              <div class="overflow-x-auto rounded-xl border border-gray-200">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-700 font-semibold border-b border-gray-200">
+                    <tr>
+                      <th class="p-3">Проблема</th>
+                      <th class="p-3">Причина и способ решения</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-semibold">Смартфон только заряжается, значок не появляется</td><td class="p-3">Вы подключили кабель в разъем «Только зарядка» (в подлокотнике или сзади). Используйте передний порт USB с иконкой передачи данных, либо замените кабель.</td></tr>
+                    <tr><td class="p-3 font-semibold">Беспроводной CarPlay не запускается</td><td class="p-3">Убедитесь, что на iPhone включены одновременно <strong>Bluetooth</strong> и <strong>Wi-Fi</strong>, а также активирована голосовая служба <strong>Siri</strong>.</td></tr>
+                    <tr><td class="p-3 font-semibold">Черный экран или зависание</td><td class="p-3">Отсоедините кабель, перезагрузите смартфон и перезапустите головное устройство удержанием кнопки питания >3 сек.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch4',
+        number: '4',
+        shortTitle: 'Навигация',
+        title: 'Глава 4. Навигационная система и дорожная информация',
+        icon: '🧭',
+        description: 'Connected Navi, символы на карте, режим шоссе Highway Mode, поиск по MapCode и NaviCon, ведение по 3D-развязкам, система VICS и обновление карт Map on Demand.',
+        sections: [
+          {
+            id: 'ch4-1',
+            title: '4-1 & 4-2. Connected Navi, условные обозначения и Highway Mode',
+            keywords: 'connected navi, highway mode, режим шоссе, значки на карте, пробки, парковки',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Система поддерживает гибридную навигацию: встроенные карты высокого разрешения (для 10.5" Plus) и облачную навигацию <strong>Connected Navi</strong>, загружающую актуальные данные о дорогах и парковках через модуль DCM.
+              </p>
+              <div class="bg-white p-5 rounded-2xl border border-gray-200 space-y-3 text-sm text-gray-700">
+                <p><strong>Режим шоссе (Highway Mode):</strong> При выезде на скоростную автомагистраль экран автоматически делится на две части. Слева отображается карта, а справа — вертикальная схема предстоящих развязок, зон отдыха (SA/PA), заправок, расстояния до них и загруженности парковок.</p>
+                <p><strong>Цветовая индикация трафика:</strong></p>
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <span class="px-3 py-1 rounded-lg bg-red-100 text-red-800 font-semibold text-xs">Красный — сильный затор</span>
+                  <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs">Оранжевый — плотное движение</span>
+                  <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-semibold text-xs">Зеленый/Синий — свободно</span>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'ch4-3',
+            title: '4-3. Поиск пункта назначения (MapCode, NaviCon, телефон)',
+            keywords: 'поиск, mapcode, мапкод, navicon, номер телефона, адрес, избранное',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Нажмите кнопку поиска (лупа 🔍) на экране карты, чтобы выбрать один из способов задания маршрута:
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>По ключевому слову / названию объекта:</strong> Поиск магазинов, отелей, достопримечательностей и станций.</li>
+                <li><strong>По номеру телефона:</strong> Ввод городского номера организации или заведения для точного позиционирования входа.</li>
+                <li><strong>По коду MapCode (мапкод):</strong> Уникальный цифровой код (до 10–12 цифр), обозначающий любую точку на карте Японии с точностью до 3 метров — идеально для природных достопримечательностей без точного адреса.</li>
+                <li><strong>Через приложение NaviCon:</strong> Отправка точки с карты смартфона напрямую в навигатор автомобиля по Bluetooth в одно касание.</li>
+                <li><strong>Избранные места (Дом / Работа):</strong> Быстрый старт маршрута нажатием одной кнопки.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch4-4',
+            title: '4-4 – 4-7. Маршруты, 3D-развязки, VICS и Map on Demand',
+            keywords: 'маршрут, промежуточные точки, 3d развязка, полосы движения, vics, map on demand, обновление карт',
+            content: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-base text-toyota-charcoal mb-2">4-4 & 4-5. Настройка маршрута и 3D-развязки</h4>
+                  <p class="mb-2">После выбора цели система предложит до <strong>5 вариантов маршрута</strong> (Рекомендуемый, Быстрый платный, Бесплатный, Короткий, Экономичный) с расчетом времени в пути и стоимости проезда по платным дорогам.</p>
+                  <p>Вы можете добавить до <strong>5 промежуточных точек</strong> заезда. Перед сложными городскими перекрестками и развязками экран показывает реалистичную <strong>3D-схему развязки</strong> и подсвечивает рекомендуемую полосу движения.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-base text-toyota-charcoal mb-2">4-6 & 4-7. VICS WIDE и обновление карт Map on Demand</h4>
+                  <p class="mb-2"><strong>VICS (Vehicle Information and Communication System):</strong> Прием дорожной информации в реальном времени по FM-радиоканалу и радиомаякам ETC2.0 (аварии, перекрытия, погодные предупреждения).</p>
+                  <p><strong>Map on Demand:</strong> Автоматическая фоновая загрузка обновлений дорожной сети вокруг вашего дома и выбранного маршрута через DCM или Wi-Fi.</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch5',
+        number: '5',
+        shortTitle: 'Аудиосистема',
+        title: 'Глава 5. Мультимедиа и источники аудио/видео',
+        icon: '🎵',
+        description: 'Настройка FM/AM радио, цифровое ТВ Full-Seg / One-Seg, воспроизведение музыки и видео с USB, iPod/iPhone, Bluetooth Audio, HDMI и Miracast.',
+        sections: [
+          {
+            id: 'ch5-1',
+            title: '5-1 & 5-2. Радио FM/AM и цифровое телевидение (Full-Seg / One-Seg)',
+            keywords: 'радио, fm, am, частоты, японский диапазон, 76-95, тв, телевизор, full-seg, one-seg',
+            content: `
+              <div class="space-y-4 text-sm text-gray-700">
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-base text-toyota-charcoal mb-2">5-1. Радио FM и AM</h4>
+                  <p class="mb-2">В японской спецификации системы диапазон FM охватывает частоты <strong>76.0 – 95.0 МГц</strong> (включая расширенный диапазон Wide FM), а диапазон AM — <strong>522 – 1629 кГц</strong>.</p>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li>Для сохранения станции в избранное удерживайте нужную ячейку пресета в течение 2 секунд.</li>
+                    <li>Кнопка <strong>交通情報 (Дорожные сводки)</strong> мгновенно переключает тюнер на частоту дорожного радиовещания (1620 / 1629 кГц).</li>
+                  </ul>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-200">
+                  <h4 class="font-bold text-base text-toyota-charcoal mb-2">5-2. Цифровое ТВ (ISDB-T Full-Seg / One-Seg)</h4>
+                  <p class="mb-2">Система оснащена встроенным цифровым ТВ-тюнером стандарта ISDB-T (Япония) с автоматическим переключением между высоким разрешением <strong>12-Seg (Full-Seg)</strong> при уверенном приеме и устойчивым мобильным режимом <strong>1-Seg (One-Seg)</strong> в зонах слабого сигнала.</p>
+                  <p class="text-xs text-gray-500">Примечание: В целях безопасности во время движения отображается только звуковая дорожка телеканала; видеоизображение возобновляется после полной остановки автомобиля.</p>
+                </div>
+              </div>
+            `
+          },
+          {
+            id: 'ch5-3',
+            title: '5-3 – 5-6. USB-накопители, iPod/iPhone, CarPlay и Android Auto аудио',
+            keywords: 'usb флешка, папки, видео с usb, ipod, iphone, воспроизведение, повтор, перемешать',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Подключите USB-флеш-накопитель к переднему порту USB-C (при необходимости используйте качественный переходник USB-C → USB-A).
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>Навигация по медиатеке:</strong> Нажмите кнопку <span class="ui-btn">Обзор (Browse)</span> для фильтрации треков по Папкам, Исполнителям, Альбомам или Жанрам.</li>
+                <li><strong>Режимы воспроизведения:</strong> Повтор одного трека (🔁1), повтор всей папки (🔁) и случайное воспроизведение (🔀).</li>
+                <li><strong>Видео с USB:</strong> Поддерживается воспроизведение видеофайлов высокого разрешения на стоянке (при включенном стояночном тормозе).</li>
+                <li><strong>iPod / iPhone:</strong> При подключении по кабелю (если отключен режим CarPlay) медиатека Apple Music воспроизводится напрямую со штатным управлением плейлистами.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch5-7',
+            title: '5-7 – 5-9. Bluetooth Audio, HDMI и Miracast',
+            keywords: 'bluetooth audio, hdmi, приставка, тв стик, miracast, дублирование экрана',
+            content: `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-700">
+                <div class="p-4 bg-white rounded-2xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-2">🎧 5-7. Bluetooth Audio</div>
+                  <p>Беспроводное воспроизведение музыки со смартфона с поддержкой паузы, переключения треков и отображения метаданных (название, артист, обложка).</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-2">🔌 5-8. Вход HDMI</div>
+                  <p>Позволяет подключать внешние источники видеосигнала (медиаплееры, ТВ-приставки, игровые консоли, смартфон через адаптер) через разъем HDMI на консоли (доступно в комплектациях с разъемом HDMI).</p>
+                </div>
+                <div class="p-4 bg-white rounded-2xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-2">📺 5-9. Miracast</div>
+                  <p>Беспроводное зеркалирование экрана совместимых Android-смартфонов по технологии Wi-Fi Direct без использования проводов.</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch6',
+        number: '6',
+        shortTitle: 'Телефон Hands-Free',
+        title: 'Глава 6. Громкая связь Bluetooth Hands-Free',
+        icon: '📞',
+        description: 'Управление звонками кнопками на руле, совершение вызовов, быстрый набор, конференц-связь, переключение между двумя телефонами и экстренные номера.',
+        sections: [
+          {
+            id: 'ch6-1',
+            title: '6-1 – 6-4. Кнопки на руле, совершение и прием вызовов',
+            keywords: 'телефон, звонок, громкая связь, кнопки на руле, принять вызов, отклонить, 110, 119, экстренные',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Система громкой связи позволяет безопасно общаться по телефону, используя встроенный потолочный микрофон с шумоподавлением и штатную акустику автомобиля.
+              </p>
+
+              <div class="bg-white p-5 rounded-2xl border border-gray-200 space-y-3 text-sm text-gray-700 mb-5">
+                <h4 class="font-bold text-toyota-charcoal">Управление кнопками на рулевом колесе:</h4>
+                <ul class="list-disc pl-5 space-y-1.5">
+                  <li><strong>Кнопка снятия трубки (📞):</strong> Ответить на входящий вызов или открыть экран телефона.</li>
+                  <li><strong>Кнопка отбоя (📵):</strong> Отклонить входящий вызов или завершить текущий разговор.</li>
+                  <li><strong>Регулировка громкости разговора:</strong> Кнопки <span class="hw-btn">+</span> / <span class="hw-btn">−</span> на руле во время вызова изменяют громкость голоса собеседника.</li>
+                </ul>
+              </div>
+
+              <h4 class="font-bold text-toyota-charcoal mb-2">Способы набора номера:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-700 mb-4">
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200"><strong>Избранное / Быстрый набор:</strong> До 15 часто используемых контактов в один клик.</div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200"><strong>История вызовов:</strong> Входящие, исходящие и пропущенные звонки.</div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200"><strong>Телефонная книга:</strong> Синхронизированные контакты смартфона с алфавитным поиском.</div>
+                <div class="p-3.5 bg-white rounded-xl border border-gray-200"><strong>Экранная клавиатура:</strong> Прямой набор номера (включая экстренные службы Японии <strong>110</strong> — полиция, <strong>119</strong> — скорая/пожарные).</div>
+              </div>
+            `
+          },
+          {
+            id: 'ch6-5',
+            title: '6-5 – 6-7. Управление во время разговора и переключение телефонов',
+            keywords: 'удержание, микрофон, mute, конференц связь, два телефона, переключение',
+            content: `
+              <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>Отключение микрофона (Mute):</strong> Нажмите иконку перечеркнутого микрофона на экране во время разговора, чтобы собеседник в салоне мог обсудить что-то конфиденциально.</li>
+                <li><strong>Перевод звука на трубку (Private Mode):</strong> Нажмите кнопку перевода вызова на телефон, если вам нужно выйти из автомобиля и продолжить разговор по смартфону.</li>
+                <li><strong>Конференц-связь / Вторая линия:</strong> При поступлении второго вызова вы можете переключиться между абонентами или объединить их в конференцию (зависит от оператора связи).</li>
+                <li><strong>Переключение между 2 телефонами:</strong> Если подключены основной и дополнительный телефоны, на экране «Телефон» предусмотрена кнопка мгновенного переключения активной линии.</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch7',
+        number: '7',
+        shortTitle: 'Сервисы T-Connect',
+        title: 'Глава 7. Телематические сервисы T-Connect и HELPNET',
+        icon: '🌐',
+        description: 'Модуль передачи данных DCM, подписка T-Connect, система экстренного вызова HELPNET при ДТП, дистанционная диагностика и встроенный браузер.',
+        sections: [
+          {
+            id: 'ch7-1',
+            title: '7-1 – 7-5. T-Connect, HELPNET, дистанционный сервис и браузер',
+            keywords: 't-connect, dcm, helpnet, кнопка sos, подушки безопасности, дтп, браузер',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Автомобиль оборудован встроенным телематическим модулем <strong>DCM (Data Communication Module)</strong>, обеспечивающим связь с облачной платформой <strong>Toyota T-Connect</strong> (действует на территории Японии).
+              </p>
+
+              <div class="p-5 rounded-2xl bg-red-50 border border-red-200 mb-5">
+                <div class="flex items-center gap-2 font-bold text-toyota-red text-base mb-2">
+                  <span>🆘 7-3. Система экстренного реагирования HELPNET</span>
+                </div>
+                <p class="text-sm text-gray-800 leading-relaxed mb-2">
+                  При срабатывании подушек безопасности SRS или нажатии физической кнопки <strong>SOS (HELPNET)</strong> на потолочной консоли система автоматически устанавливает голосовую связь с оператором экстренной службы и передает точные GPS-координаты автомобиля, направление движения и данные о тяжести удара (D-Call Net) для немедленного вызова скорой помощи и санавиации.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div class="p-4 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">7-1 & 7-2. Управление подпиской</div>
+                  <p>Базовый пакет T-Connect предоставляется бесплатно в течение первых 5 лет с момента первой регистрации нового автомобиля в Японии, далее продлевается в личном кабинете My TOYOTA+.</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-gray-200">
+                  <div class="font-bold text-toyota-charcoal mb-1">7-4. Дистанционное обслуживание</div>
+                  <p>Мониторинг контрольных ламп неисправностей (e-Care), уведомление дилера о необходимости ТО и дистанционный запуск климат-контроля со смартфона (для гибридных версий).</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-gray-200 md:col-span-2">
+                  <div class="font-bold text-toyota-charcoal mb-1">7-5. Встроенный веб-браузер</div>
+                  <p>Позволяет открывать веб-сайты на экране мультимедиа во время стоянки автомобиля при наличии активного подключения к интернету (DCM или Wi-Fi).</p>
+                </div>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch8',
+        number: '8',
+        shortTitle: 'Помощь при парковке',
+        title: 'Глава 8. Система помощи при парковке (Back Guide Monitor)',
+        icon: '🅿️',
+        description: 'Камера заднего вида с динамической разметкой, режимы параллельной и перпендикулярной парковки, настройка парковочных линий и слепые зоны.',
+        sections: [
+          {
+            id: 'ch8-1',
+            title: '8-1. Камера заднего вида и режимы парковочных линий',
+            keywords: 'камера заднего вида, парковка, разметка, линии, параллельная парковка, слепые зоны, r',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                При переводе селектора переключения передач в положение заднего хода <strong>R (Reverse)</strong> на дисплей автоматически выводится изображение с камеры заднего вида.
+              </p>
+
+              ${alertBox.warning('Ограничения камеры заднего вида', 'Изображение с широкоугольного объектива камеры имеет оптические искажения: объекты кажутся дальше или ближе, чем на самом деле. Камера не охватывает зоны непосредственно под бампером и по углам кузова. Обязательно контролируйте обстановку по зеркалам заднего вида и визуально!')}
+
+              <h4 class="font-bold text-toyota-charcoal mt-5 mb-2">Значение цветных линий на экране:</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm mb-5">
+                <div class="p-3.5 rounded-xl bg-red-50 border border-red-200">
+                  <div class="font-bold text-toyota-red mb-1">Красная линия (~0.5 м)</div>
+                  <p class="text-xs text-gray-700">Критическая дистанция до заднего бампера. Остановите автомобиль до пересечения препятствия этой линией.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                  <div class="font-bold text-amber-700 mb-1">Желтые линии (~1 м и ~2 м)</div>
+                  <p class="text-xs text-gray-700">Динамическая траектория движения автомобиля, изгибающаяся при повороте рулевого колеса.</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+                  <div class="font-bold text-sky-800 mb-1">Синие линии</div>
+                  <p class="text-xs text-gray-700">Габаритная ширина кузова автомобиля с учетом боковых зеркал при движении прямо.</p>
+                </div>
+              </div>
+
+              <h4 class="font-bold text-toyota-charcoal mb-2">Переключение режимов парковки (кнопки внизу экрана):</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>Перпендикулярная парковка (парковка в бокс):</strong> Стандартные направляющие линии для заезда задним ходом на парковочное место.</li>
+                <li><strong>Параллельная парковка:</strong> Отображает специальную дугу и целевой прямоугольник для параллельной парковки вдоль бордюра.</li>
+                <li><strong>Переключение угла обзора:</strong> Выбор между стандартным и сверхширокоугольным обзором для выезда с парковки с ограниченной видимостью.</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch9',
+        number: '9',
+        shortTitle: 'Система ETC / ETC2.0',
+        title: 'Глава 9. Бортовой терминал платных дорог ETC / ETC2.0',
+        icon: '💳',
+        description: 'Принцип работы ETC и ETC2.0, установка и очистка считывателя карт, голосовые уведомления и полная таблица кодов ошибок ETC (01–07).',
+        sections: [
+          {
+            id: 'ch9-1',
+            title: '9-1 – 9-3. Обзор ETC / ETC2.0 и установка карты',
+            keywords: 'etc, etc2.0, платные дороги, карта etc, считыватель, история оплат',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                Встроенный терминал <strong>ETC2.0</strong> позволяет безостановочно оплачивать проезд по платным скоростным дорогам Японии, а также получать расширенную дорожную телеметрию DSRC (предупреждения о пробках, опасных поворотах и фотографии дорожной обстановки) прямо на экран мультимедиа.
+              </p>
+              <ul class="list-disc pl-5 space-y-2 text-sm text-gray-700 bg-white p-5 rounded-2xl border border-gray-200">
+                <li><strong>Установка карты ETC:</strong> Вставьте карту ETC чипом вверх и вперед в слот считывателя (обычно расположен в нижней части панели со стороны водителя или в бардачке) до щелчка. Система подтвердит готовность голосовым сообщением и зеленым индикатором <strong>ETC</strong> на экране.</li>
+                <li><strong>Просмотр истории транзакций:</strong> Откройте <span class="ui-btn">Меню</span> → <span class="ui-btn">ETC</span>, чтобы посмотреть даты, участки дорог и списанные суммы (до 100 последних поездок).</li>
+                <li><strong>Очистка контактов:</strong> Раз в год рекомендуется протирать чип карты сухой тканью или использовать специальную чистящую карту ETC.</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch9-4',
+            title: '9-4 & 9-5. Таблица кодов ошибок ETC (01–07) и правила проезда',
+            keywords: 'ошибка etc, код 01, код 02, код 03, код 04, код 05, код 06, код 07, шлагбаум, 20 км/ч',
+            content: `
+              <p class="mb-3 text-sm text-gray-700">
+                Если при включении зажигания или проезде пункта оплаты возникает неисправность, на экране и индикаторе отображается двузначный код ошибки:
+              </p>
+              <div class="overflow-x-auto rounded-xl border border-gray-200 mb-5">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-toyota-slate text-white font-semibold">
+                    <tr>
+                      <th class="p-3 w-28">Код ошибки</th>
+                      <th class="p-3">Причина неисправности</th>
+                      <th class="p-3">Действия водителя</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 01</td><td class="p-3">Ошибка чтения карты (загрязнен чип, карта вставлена неправильно или повреждена).</td><td class="p-3">Извлеките карту ETC, протрите чип мягкой сухой тканью и вставьте ее заново чипом вверх.</td></tr>
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 02</td><td class="p-3">Срок действия карты ETC истек.</td><td class="p-3">Проверьте дату окончания срока действия на лицевой стороне карты и замените ее на действующую.</td></tr>
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 03</td><td class="p-3">Ошибка записи данных на карту при проезде через шлагбаум.</td><td class="p-3">Остановитесь перед закрытым шлагбаумом и обратитесь к оператору пункта оплаты.</td></tr>
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 04</td><td class="p-3">Вставлена карта, не поддерживаемая стандартом ETC (например, обычная банковская карта).</td><td class="p-3">Извлеките постороннюю карту и вставьте официальную карту ETC.</td></tr>
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 05</td><td class="p-3">Потеря связи между бортовым блоком ETC и мультимедийным дисплеем.</td><td class="p-3">Перезапустите зажигание автомобиля. Если ошибка сохраняется — обратитесь в сервис Toyota.</td></tr>
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 06</td><td class="p-3">Неисправность антенны или приемопередатчика ETC.</td><td class="p-3">Не заезжайте в полосу «Только ETC» — воспользуйтесь полосой «ETC / Оплата наличными».</td></tr>
+                    <tr><td class="p-3 font-bold text-toyota-red">Ошибка 07</td><td class="p-3">Отсутствуют регистрационные данные (Setup) в бортовом блоке ETC.</td><td class="p-3">Требуется прошивка и регистрация терминала у официального дилера в Японии.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              ${alertBox.warning('Правила проезда пунктов оплаты ETC', 'При проезде через ворота ETC снизьте скорость до <strong>20 км/ч или менее</strong> и соблюдайте дистанцию не менее 2 корпусов до впереди идущего автомобиля. Никогда не сдавайте задним ходом на пункте оплаты, если шлагбаум не открылся!')}
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch10',
+        number: '10',
+        shortTitle: 'Видеорегистратор',
+        title: 'Глава 10. Встроенный видеорегистратор (Drive Recorder)',
+        icon: '📹',
+        description: 'Управление штатным встроенным видеорегистратором с экрана мультимедиа: ручная запись событий, просмотр видео, экспорт на USB и настройки.',
+        sections: [
+          {
+            id: 'ch10-1',
+            title: '10-1. Запись, воспроизведение и экспорт видеофайлов',
+            keywords: 'видеорегистратор, регистратор, запись, дтп, экспорт видео, usb, g-сенсор',
+            content: `
+              <p class="mb-4 text-gray-700 leading-relaxed">
+                В комплектациях со штатным встроенным видеорегистратором (использующим камеру системы безопасности и/или заднюю камеру) управление архивом записей осуществляется непосредственно с экрана мультимедийной системы.
+              </p>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5 text-sm text-gray-700">
+                <div class="p-4 bg-white rounded-xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">Типы видеозаписей</h4>
+                  <ul class="list-disc pl-4 space-y-1">
+                    <li><strong>Постоянная запись:</strong> Циклическая запись всего времени поездки (старые файлы перезаписываются автоматически).</li>
+                    <li><strong>Запись событий (Event):</strong> Защищенная от перезаписи папка при срабатывании G-сенсора (удар/резкое торможение) или нажатии кнопки ручной записи.</li>
+                    <li><strong>Парковочный режим:</strong> Автоматическая запись при обнаружении удара на парковке (опция).</li>
+                  </ul>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-gray-200">
+                  <h4 class="font-bold text-toyota-charcoal mb-2">Перенос видео на внешний USB-накопитель</h4>
+                  <ol class="list-decimal pl-4 space-y-1">
+                    <li>Подключите пустую флешку USB (формат FAT32 / exFAT) к порту данных.</li>
+                    <li>Откройте меню <span class="ui-btn">Видеорегистратор</span> → <span class="ui-btn">Список записей</span>.</li>
+                    <li>Выберите нужный ролик и нажмите <span class="ui-btn">Экспорт на USB</span>.</li>
+                  </ol>
+                </div>
+              </div>
+
+              ${alertBox.caution('Форматирование памяти', 'Никогда не отключайте питание автомобиля и не извлекайте USB-носитель во время процесса экспорта видеофайлов или форматирования памяти регистратора.')}
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch11',
+        number: '11',
+        shortTitle: 'Приложение и форматы',
+        title: 'Глава 11. Технические спецификации, форматы файлов и сертификаты',
+        icon: '📋',
+        description: 'Таблица поддерживаемых аудио- и видеокодеков (MP3, FLAC, ALAC, WAV, MP4, AVI, WMV), требования к USB-накопителям и сведения о товарных знаках.',
+        sections: [
+          {
+            id: 'ch11-1',
+            title: '11-1. Поддерживаемые форматы аудио/видео и требования к USB',
+            keywords: 'форматы, mp3, flac, wav, alac, aac, wma, ogg, mp4, avi, wmv, fat32, exfat, кодеки',
+            content: `
+              <h4 class="font-bold text-toyota-charcoal mb-2">Поддерживаемые аудиоформаты (USB)</h4>
+              <div class="overflow-x-auto rounded-xl border border-gray-200 mb-6">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-700 font-semibold border-b border-gray-200">
+                    <tr>
+                      <th class="p-3">Формат / Расширение</th>
+                      <th class="p-3">Частота дискретизации</th>
+                      <th class="p-3">Битрейт / Разрядность</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-bold">MP3 (.mp3)</td><td class="p-3">32 / 44.1 / 48 кГц</td><td class="p-3">32 – 320 кбит/с (CBR / VBR)</td></tr>
+                    <tr><td class="p-3 font-bold">WMA (.wma)</td><td class="p-3">32 / 44.1 / 48 кГц</td><td class="p-3">48 – 320 кбит/с (без DRM-защиты)</td></tr>
+                    <tr><td class="p-3 font-bold">AAC (.m4a / .aac)</td><td class="p-3">32 / 44.1 / 48 кГц</td><td class="p-3">16 – 320 кбит/с</td></tr>
+                    <tr><td class="p-3 font-bold">WAV (.wav)</td><td class="p-3">8 – 192 кГц</td><td class="p-3">16 / 24 бит (Linear PCM)</td></tr>
+                    <tr><td class="p-3 font-bold">FLAC (.flac)</td><td class="p-3">8 – 192 кГц</td><td class="p-3">16 / 24 бит (Hi-Res Audio)</td></tr>
+                    <tr><td class="p-3 font-bold">ALAC (.m4a)</td><td class="p-3">8 – 96 кГц</td><td class="p-3">16 / 24 бит (Apple Lossless)</td></tr>
+                    <tr><td class="p-3 font-bold">OGG Vorbis (.ogg)</td><td class="p-3">8 – 48 кГц</td><td class="p-3">До 500 кбит/с</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h4 class="font-bold text-toyota-charcoal mb-2">Поддерживаемые видеоформаты (USB)</h4>
+              <div class="overflow-x-auto rounded-xl border border-gray-200 mb-6">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-gray-100 text-gray-700 font-semibold border-b border-gray-200">
+                    <tr>
+                      <th class="p-3">Контейнер</th>
+                      <th class="p-3">Видеокодеки</th>
+                      <th class="p-3">Макс. разрешение и частота</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-gray-200 bg-white">
+                    <tr><td class="p-3 font-bold">MP4 (.mp4 / .m4v)</td><td class="p-3">H.264 / MPEG-4 AVC, MPEG-4</td><td class="p-3">До 1920×1080 (Full HD), 60 кадров/с</td></tr>
+                    <tr><td class="p-3 font-bold">AVI (.avi)</td><td class="p-3">H.264, MPEG-4, Motion JPEG</td><td class="p-3">До 1920×1080, 30 кадров/с</td></tr>
+                    <tr><td class="p-3 font-bold">WMV (.wmv)</td><td class="p-3">WMV9 (VC-1)</td><td class="p-3">До 1920×1080, 30 кадров/с</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="bg-white p-5 rounded-2xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <h4 class="font-bold text-toyota-charcoal">Требования к USB-накопителям:</h4>
+                <ul class="list-disc pl-5 space-y-1">
+                  <li><strong>Файловые системы:</strong> FAT16, FAT32, exFAT (NTFS не поддерживается).</li>
+                  <li><strong>Максимальный объем:</strong> До 2 ТБ (при форматировании в exFAT).</li>
+                  <li><strong>Структура папок:</strong> Максимум 8 уровней вложенности папок, до 9 999 файлов в библиотеке.</li>
+                  <li><strong>Товарные знаки:</strong> Toyota, T-Connect, HELPNET, MapCode, Apple CarPlay, Android Auto, Bluetooth, Wi-Fi и HDMI являются зарегистрированными товарными знаками соответствующих правообладателей.</li>
+                </ul>
+              </div>
+            `
+          }
+        ]
+      }
+    ];
+
+    // Плоский список всех подразделов для удобной навигации «Предыдущая / Следующая» и поиска
+    const flatSections = [];
+    manualChapters.forEach(ch => {
+      ch.sections.forEach(sec => {
+        flatSections.push({
+          chapterId: ch.id,
+          chapterNumber: ch.number,
+          chapterTitle: ch.shortTitle,
+          sectionId: sec.id,
+          title: sec.title,
+          keywords: sec.keywords || '',
+          content: sec.content
+        });
+      });
+    });
+
+    // Построение левого оглавления
+    function renderTOC() {
+      const toc = document.getElementById('toc-container');
+      let html = `
+        <button onclick="navigateTo('home')" id="nav-home" class="w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition hover:bg-gray-100 ${currentSectionId === 'home' ? 'nav-item-active' : 'text-toyota-charcoal font-medium'}">
+          <span>🏠</span>
+          <span>Главная страница и обзор</span>
+        </button>
+      `;
+
+      manualChapters.forEach(ch => {
+        const isChapterActive = ch.id === currentSectionId || ch.sections.some(s => s.id === currentSectionId);
+        html += `
+          <div class="pt-1">
+            <button onclick="toggleChapter('${ch.id}')" class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 hover:bg-gray-100 transition ${isChapterActive ? 'text-toyota-charcoal font-bold bg-gray-50' : 'text-gray-700 font-semibold'}">
+              <span class="flex items-center gap-2 truncate">
+                <span class="text-base shrink-0">${ch.icon}</span>
+                <span class="truncate text-xs sm:text-sm">${ch.number === '0' ? ch.shortTitle : 'Гл. ' + ch.number + '. ' + ch.shortTitle}</span>
+              </span>
+              <svg id="chevron-${ch.id}" class="w-4 h-4 text-gray-400 shrink-0 transition-transform ${isChapterActive ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+            <div id="sub-${ch.id}" class="${isChapterActive ? 'block' : 'hidden'} pl-4 pr-1 py-1 space-y-1 border-l border-gray-200 ml-4 mt-1">
+              ${ch.sections.map(sec => `
+                <button onclick="navigateTo('${sec.id}')" id="nav-${sec.id}" class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition hover:bg-gray-100 ${currentSectionId === sec.id ? 'nav-item-active' : 'text-gray-600'}">
+                  ${sec.title}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+
+      toc.innerHTML = html;
+    }
+
+    function toggleChapter(chapterId) {
+      const sub = document.getElementById(`sub-${chapterId}`);
+      const chev = document.getElementById(`chevron-${chapterId}`);
+      if (sub) {
+        sub.classList.toggle('hidden');
+        chev.classList.toggle('rotate-180');
+      }
+    }
+
+    function collapseAllChapters() {
+      manualChapters.forEach(ch => {
+        const sub = document.getElementById(`sub-${ch.id}`);
+        const chev = document.getElementById(`chevron-${ch.id}`);
+        if (sub) sub.classList.add('hidden');
+        if (chev) chev.classList.remove('rotate-180');
+      });
+    }
+
+    // Отрисовка главной страницы с быстрыми карточками разделов
+    function renderHome() {
+      const contentArea = document.getElementById('content-area');
+      const pagination = document.getElementById('chapter-pagination');
+      pagination.innerHTML = '';
+
+      contentArea.innerHTML = `
+        <!-- Герой-блок руководства -->
+        <div class="bg-gradient-to-br from-toyota-charcoal via-toyota-slate to-gray-900 text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-md relative overflow-hidden">
+          <div class="absolute right-0 top-0 w-64 h-64 bg-toyota-red/15 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-red-300 mb-4">
+              <span>ИНТЕРАКТИВНАЯ ДОКУМЕНТАЦИЯ</span>
+              <span>•</span>
+              <span>10.5" & 8" DISPLAY AUDIO</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight mb-3 leading-tight">
+              Руководство пользователя мультимедийной системы <span class="text-toyota-red">Toyota Corolla</span>
+            </h1>
+            <p class="text-gray-300 text-sm sm:text-base max-w-2xl leading-relaxed mb-6">
+              Полный структурированный справочник на русском языке для моделей <strong>Corolla / Corolla Touring</strong> (спецификация Японии M12Q52). Используйте поиск по терминам или выберите нужную главу ниже.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="navigateTo('intro-1')" class="px-5 py-2.5 rounded-xl bg-toyota-red hover:bg-toyota-darkred text-white font-semibold text-sm shadow-sm transition">
+                Начать с Введения →
+              </button>
+              <button onclick="navigateTo('ch3-3')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
+                📱 CarPlay / Android Auto
+              </button>
+              <button onclick="navigateTo('ch9-4')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium text-sm border border-white/15 transition">
+                💳 Коды ошибок ETC
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Быстрая памятка по перезагрузке и экранам -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-toyota-border shadow-2xs flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-red-50 text-toyota-red flex items-center justify-center text-xl shrink-0 font-bold">🔄</div>
+            <div>
+              <h3 class="font-bold text-toyota-charcoal text-sm sm:text-base mb-1">Быстрая перезагрузка системы</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Удерживайте кнопку питания/громкости (<span class="hw-btn">PWR / VOL</span>) <strong>более 3 секунд</strong> для принудительного перезапуска экрана без сброса настроек.
+              </p>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-toyota-border shadow-2xs flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-toyota-slate flex items-center justify-center text-xl shrink-0 font-bold">🖥️</div>
+            <div>
+              <h3 class="font-bold text-toyota-charcoal text-sm sm:text-base mb-1">Дисплеи 10.5" HD и 8"</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                Переключайте фильтр диагонали в правом верхнем углу шапки, чтобы выделить отличия вашей комплектации (Display Audio Plus 10.5" или базовый 8").
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Сетка всех 11 глав + Введение -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-xl font-bold text-toyota-charcoal">Разделы руководства</h2>
+            <span class="text-xs font-medium text-gray-500">12 разделов • Полное оглавление</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${manualChapters.map(ch => `
+              <div onclick="navigateTo('${ch.sections[0].id}')" class="group cursor-pointer bg-white p-5 rounded-2xl border border-toyota-border hover:border-toyota-red hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="w-10 h-10 rounded-xl bg-gray-100 group-hover:bg-red-50 flex items-center justify-center text-xl transition">${ch.icon}</span>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-gray-100 text-gray-600 group-hover:bg-toyota-red group-hover:text-white transition">
+                      ${ch.number === '0' ? 'Введение' : 'Глава ' + ch.number}
+                    </span>
+                  </div>
+                  <h3 class="font-bold text-toyota-charcoal group-hover:text-toyota-red transition text-base mb-1.5">${ch.shortTitle}</h3>
+                  <p class="text-xs text-gray-500 line-clamp-3 leading-relaxed">${ch.description}</p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between text-xs font-semibold text-gray-400 group-hover:text-toyota-red">
+                  <span>${ch.sections.length} ${ch.sections.length === 1 ? 'подраздел' : ch.sections.length < 5 ? 'подраздела' : 'подразделов'}</span>
+                  <span>Открыть →</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // Отрисовка выбранного подраздела
+    function renderSection(sectionId) {
+      const index = flatSections.findIndex(s => s.sectionId === sectionId);
+      if (index === -1) {
+        renderHome();
+        return;
+      }
+
+      const sec = flatSections[index];
+      const chapter = manualChapters.find(c => c.id === sec.chapterId);
+      const contentArea = document.getElementById('content-area');
+
+      // Хлебные крошки и шапка раздела
+      contentArea.innerHTML = `
+        <nav class="flex flex-wrap items-center gap-2 text-xs text-gray-500 mb-2">
+          <button onclick="navigateTo('home')" class="hover:text-toyota-red font-medium">Главная</button>
+          <span>/</span>
+          <span class="font-semibold text-gray-700">${chapter.number === '0' ? chapter.shortTitle : 'Глава ' + chapter.number + '. ' + chapter.shortTitle}</span>
+        </nav>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-toyota-border shadow-2xs">
+          <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+            <span class="w-11 h-11 rounded-2xl bg-red-50 text-toyota-red flex items-center justify-center text-2xl shrink-0">${chapter.icon}</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-toyota-red">${chapter.title}</div>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-toyota-charcoal mt-0.5">${sec.title}</h1>
+            </div>
+          </div>
+
+          <!-- Быстрая навигация по подразделам текущей главы (если их несколько) -->
+          ${chapter.sections.length > 1 ? `
+            <div class="mb-6 p-3 bg-gray-50 rounded-xl border border-gray-200/80">
+              <div class="text-xs font-bold text-gray-400 uppercase mb-2 px-1">Подразделы этой главы:</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${chapter.sections.map(s => `
+                  <button onclick="navigateTo('${s.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition ${s.id === sec.sectionId ? 'bg-toyota-red text-white shadow-2xs' : 'bg-white text-gray-700 border border-gray-200 hover:border-toyota-red'}">
+                    ${s.title}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Тело статьи -->
+          <div class="prose-content text-gray-800 leading-relaxed">
+            ${sec.content}
+          </div>
+        </div>
+      `;
+
+      // Кнопки «Предыдущая / Следующая»
+      const prev = index > 0 ? flatSections[index - 1] : null;
+      const next = index < flatSections.length - 1 ? flatSections[index + 1] : null;
+      const pagination = document.getElementById('chapter-pagination');
+
+      pagination.innerHTML = `
+        <div>
+          ${prev ? `
+            <button onclick="navigateTo('${prev.sectionId}')" class="w-full text-left p-4 rounded-2xl bg-white border border-toyota-border hover:border-toyota-red transition group">
+              <div class="text-xs text-gray-400 font-semibold mb-1 group-hover:text-toyota-red">← Предыдущий раздел</div>
+              <div class="text-sm font-bold text-toyota-charcoal truncate">${prev.title}</div>
+            </button>
+          ` : `
+            <button onclick="navigateTo('home')" class="w-full text-left p-4 rounded-2xl bg-white border border-toyota-border hover:border-toyota-red transition group">
+              <div class="text-xs text-gray-400 font-semibold mb-1 group-hover:text-toyota-red">← Назад</div>
+              <div class="text-sm font-bold text-toyota-charcoal">На главную страницу</div>
+            </button>
+          `}
+        </div>
+        <div>
+          ${next ? `
+            <button onclick="navigateTo('${next.sectionId}')" class="w-full text-right p-4 rounded-2xl bg-white border border-toyota-border hover:border-toyota-red transition group">
+              <div class="text-xs text-gray-400 font-semibold mb-1 group-hover:text-toyota-red">Следующий раздел →</div>
+              <div class="text-sm font-bold text-toyota-charcoal truncate">${next.title}</div>
+            </button>
+          ` : ''}
+        </div>
+      `;
+
+      applyScreenFilter();
+    }
+
+    // Основная функция навигации
+    function navigateTo(targetId) {
+      currentSectionId = targetId;
+      clearSearch(false);
+
+      if (targetId === 'home') {
+        renderHome();
+      } else {
+        renderSection(targetId);
+      }
+
+      renderTOC();
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Переключатель режима экранов 10.5" / 8"
+    function setScreenMode(mode) {
+      currentScreenMode = mode;
+
+      document.querySelectorAll('.screen-toggle').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-toyota-charcoal', 'shadow-sm');
+        btn.classList.add('text-gray-600');
+      });
+
+      const activeBtnId = mode === 'all' ? 'screen-btn-all' : mode === '10.5' ? 'screen-btn-105' : 'screen-btn-8';
+      const activeBtn = document.getElementById(activeBtnId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'text-toyota-charcoal', 'shadow-sm');
+        activeBtn.classList.remove('text-gray-600');
+      }
+
+      const banner = document.getElementById('screen-filter-banner');
+      const bannerText = document.getElementById('screen-filter-text');
+
+      if (mode === 'all') {
+        banner.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+        bannerText.innerHTML = mode === '10.5'
+          ? 'Выбран дисплей: <strong>10.5 дюймов HD (Display Audio Plus)</strong> — подсвечены особенности широкого экрана.'
+          : 'Выбран дисплей: <strong>8 дюймов (Display Audio)</strong> — подсвечены особенности экрана с механическими кнопками.';
+      }
+
+      applyScreenFilter();
+    }
+
+    function applyScreenFilter() {
+      const block105 = document.querySelectorAll('.screen-block-105');
+      const block8 = document.querySelectorAll('.screen-block-8');
+
+      block105.forEach(el => {
+        el.style.opacity = currentScreenMode === '8' ? '0.45' : '1';
+        el.style.transform = currentScreenMode === '10.5' ? 'scale(1.01)' : 'scale(1)';
+      });
+
+      block8.forEach(el => {
+        el.style.opacity = currentScreenMode === '10.5' ? '0.45' : '1';
+        el.style.transform = currentScreenMode === '8' ? 'scale(1.01)' : 'scale(1)';
+      });
+    }
+
+    // Живой поиск по всему руководству
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+    const searchResultsView = document.getElementById('search-results-view');
+    const contentArea = document.getElementById('content-area');
+    const paginationArea = document.getElementById('chapter-pagination');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.trim();
+      if (query.length === 0) {
+        clearSearch();
+        return;
+      }
+
+      searchClear.classList.remove('hidden');
+      performSearch(query);
+    });
+
+    searchClear.addEventListener('click', () => clearSearch(true));
+
+    function clearSearch(restoreView = true) {
+      searchInput.value = '';
+      searchClear.classList.add('hidden');
+      searchResultsView.classList.add('hidden');
+      if (restoreView) {
+        contentArea.classList.remove('hidden');
+        paginationArea.classList.remove('hidden');
+      }
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || '';
+    }
+
+    function performSearch(query) {
+      const qLower = query.toLowerCase();
+      const results = [];
+
+      flatSections.forEach(sec => {
+        const plainText = stripHtml(sec.content);
+        const titleMatch = sec.title.toLowerCase().includes(qLower);
+        const keywordMatch = sec.keywords.toLowerCase().includes(qLower);
+        const textIndex = plainText.toLowerCase().indexOf(qLower);
+
+        if (titleMatch || keywordMatch || textIndex !== -1) {
+          let snippet = '';
+          if (textIndex !== -1) {
+            const start = Math.max(0, textIndex - 60);
+            const end = Math.min(plainText.length, textIndex + query.length + 110);
+            snippet = (start > 0 ? '...' : '') + plainText.slice(start, end) + (end < plainText.length ? '...' : '');
+          } else {
+            snippet = plainText.slice(0, 160) + '...';
+          }
+
+          // Подсветка совпадения
+          const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const regex = new RegExp(`(${escapedQ})`, 'gi');
+          const highlightedSnippet = snippet.replace(regex, '<mark class="highlight-mark">$1</mark>');
+          const highlightedTitle = sec.title.replace(regex, '<mark class="highlight-mark">$1</mark>');
+
+          results.push({
+            ...sec,
+            highlightedTitle,
+            highlightedSnippet
+          });
+        }
+      });
+
+      contentArea.classList.add('hidden');
+      paginationArea.classList.add('hidden');
+      searchResultsView.classList.remove('hidden');
+
+      document.getElementById('search-query-label').textContent = `«${query}»`;
+      document.getElementById('search-count').textContent = results.length > 0
+        ? `Найдено совпадений в разделах: ${results.length}`
+        : 'По вашему запросу ничего не найдено. Попробуйте изменить ключевое слово (например: ETC, Bluetooth, CarPlay, USB, звук).';
+
+      const listEl = document.getElementById('search-results-list');
+      listEl.innerHTML = results.map(r => `
+        <div onclick="navigateTo('${r.sectionId}')" class="p-4 rounded-xl border border-gray-200 hover:border-toyota-red bg-gray-50/60 hover:bg-white cursor-pointer transition">
+          <div class="text-xs font-semibold text-toyota-red mb-1">${r.chapterNumber === '0' ? r.chapterTitle : 'Глава ' + r.chapterNumber + ' • ' + r.chapterTitle}</div>
+          <div class="font-bold text-toyota-charcoal text-base mb-1">${r.highlightedTitle}</div>
+          <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">${r.highlightedSnippet}</p>
+        </div>
+      `).join('');
+    }
+
+    // Управление мобильной боковой панелью
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    // Инициализация приложения при загрузке страницы
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTOC();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
